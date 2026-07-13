@@ -48,12 +48,13 @@ export function BrainSection({ dotClass, label, count, helper }) {
 export default function BrainCard() {
   const { brainOpen, setBrainOpen, uploads, activeStep } = useIntake()
 
-  // Market & category analysis populates once the flow reaches the Market stage.
+  // Sections populate as the flow advances through the strategy stages.
   const activeNode = activeStep === 'recommendations' ? 'approaches' : activeStep
-  const reachedMarket = NODE_SEQUENCE.indexOf(activeNode) >= NODE_SEQUENCE.indexOf('market')
-  const marketAnalysis = reachedMarket ? 1 : 0
+  const activeIdx = NODE_SEQUENCE.indexOf(activeNode)
+  const marketAnalysis = activeIdx >= NODE_SEQUENCE.indexOf('market') ? 1 : 0
+  const supplierDossiers = activeIdx >= NODE_SEQUENCE.indexOf('approaches') ? 1 : 0
 
-  const total = uploads + marketAnalysis
+  const total = uploads + marketAnalysis + supplierDossiers
 
   return (
     <div className="rounded-2xl bg-white p-4 shadow-md">
@@ -102,10 +103,14 @@ export default function BrainCard() {
               }
             />
             <BrainSection
-              dotClass="bg-neutral-400"
+              dotClass={supplierDossiers > 0 ? 'bg-orange-500' : 'bg-neutral-400'}
               label="Supplier dossiers"
-              count={0}
-              helper="Generated once you reach the strategy stages."
+              count={supplierDossiers}
+              helper={
+                supplierDossiers > 0
+                  ? 'First supplier dossier compiled — PowerForge Industries profile and signals.'
+                  : 'Generated once you reach the strategy stages.'
+              }
             />
             <BrainSection
               dotClass="bg-brand-blue"

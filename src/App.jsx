@@ -9,7 +9,9 @@ import IntakePrimaryIntent from './components/IntakePrimaryIntent.jsx'
 import IntakeDocuments from './components/IntakeDocuments.jsx'
 import DiagnosticPreferences from './components/DiagnosticPreferences.jsx'
 import MarketIntelligence from './components/MarketIntelligence.jsx'
-import IntakeApproach from './components/IntakeApproach.jsx'
+import ApproachScreen from './components/ApproachScreen.jsx'
+import IntakeLevers from './components/IntakeLevers.jsx'
+import IntakeGamePlan from './components/IntakeGamePlan.jsx'
 import { IntakeProvider } from './components/intake/IntakeLayout.jsx'
 
 function App() {
@@ -26,7 +28,9 @@ function App() {
       {screen === 'intake-documents' && <IntakeDocuments onNavigate={setScreen} />}
       {screen === 'diagnostic' && <DiagnosticPreferences onNavigate={setScreen} />}
       {screen === 'market' && <MarketIntelligence onNavigate={setScreen} />}
-      {screen === 'approach' && <IntakeApproach onNavigate={setScreen} />}
+      {screen === 'approach' && <ApproachScreen onNavigate={setScreen} />}
+      {screen === 'levers' && <IntakeLevers onNavigate={setScreen} />}
+      {screen === 'game-plan' && <IntakeGamePlan onNavigate={setScreen} />}
       {screen === 'home' && <Home onNavigate={setScreen} />}
     </IntakeProvider>
   )
