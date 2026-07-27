@@ -2,6 +2,7 @@ import { createContext, useContext, useRef, useState } from 'react'
 import AppShell from '../AppShell.jsx'
 import ChatBar from '../ChatBar.jsx'
 import ContextPanel from './ContextPanel.jsx'
+import ContextPanelMobile from './ContextPanelMobile.jsx'
 import { ROUTE_STEP, DEFAULT_STEP } from './steps.js'
 
 /**
@@ -102,11 +103,19 @@ export function IntakeProvider({ route = 'intake', onNavigate = () => {}, childr
 export default function IntakeLayout({ onNavigate = () => {}, chatPlaceholder, onChatSubmit, children }) {
   return (
     <AppShell active="projects" onNavigate={onNavigate} showLogout>
-      <div className="relative flex min-h-full gap-5 px-6 pt-8 pb-5">
-        <ContextPanel />
+      <div className="relative flex min-h-full flex-col gap-4 px-4 pt-6 pb-5 md:flex-row md:gap-5 md:px-6 md:pt-8">
+        {/* ≥768px: docked side panel */}
+        <div className="hidden shrink-0 md:block">
+          <ContextPanel />
+        </div>
 
         {/* main content + chat dock (right two-thirds) */}
         <div className="flex min-w-0 flex-1 flex-col">
+          {/* <768px: compact context summary chip + bottom sheet */}
+          <div className="mb-4 md:hidden">
+            <ContextPanelMobile />
+          </div>
+
           <div className="flex flex-1 flex-col">{children}</div>
           <ChatBar placeholder={chatPlaceholder} onSubmit={onChatSubmit} />
         </div>

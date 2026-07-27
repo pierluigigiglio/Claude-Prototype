@@ -28,14 +28,14 @@ const ChevronIcon = ({ open }) => (
 export function BrainSection({ dotClass, label, count, helper }) {
   return (
     <div className="border-t border-neutral-100 py-3.5">
-      <div className="flex items-center justify-between">
-        <div className="flex items-center gap-2">
+      <div className="flex items-center justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
           <span className={'h-2 w-2 shrink-0 rounded-full ' + dotClass} />
           <span className="text-[11px] font-semibold uppercase tracking-[0.12em] text-neutral-700">
             {label}
           </span>
         </div>
-        <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[12px] font-medium text-neutral-600">
+        <span className="shrink-0 rounded-full bg-neutral-100 px-2 py-0.5 text-[12px] font-medium text-neutral-600">
           {count}
         </span>
       </div>

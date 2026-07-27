@@ -181,12 +181,12 @@ export default function ReadinessCard() {
             <div className="h-full bg-brand-600" style={{ width: `${beroeMi}%` }} />
             <div className="h-full bg-brand-300" style={{ width: `${yourContext}%` }} />
           </div>
-          <div className="mt-2 flex items-center gap-4 text-[12px] text-neutral-500">
-            <span className="flex items-center gap-1.5">
+          <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-[12px] text-neutral-500">
+            <span className="flex items-center gap-1.5 whitespace-nowrap">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-300" />
               Your context <span className="font-medium text-neutral-700">{yourContext}%</span>
             </span>
-            <span className="flex items-center gap-1.5">
+            <span className="flex items-center gap-1.5 whitespace-nowrap">
               <span className="h-1.5 w-1.5 rounded-full bg-brand-600" />
               Beroe MI <span className="font-medium text-neutral-700">{beroeMi}%</span>
             </span>
