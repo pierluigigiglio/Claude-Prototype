@@ -28,7 +28,7 @@ export default function ContextPanel() {
     <div
       className={
         'relative shrink-0 transition-[width] duration-[250ms] ease-in-out ' +
-        (panelCollapsed ? 'w-10' : 'w-[340px]')
+        (panelCollapsed ? 'w-10' : 'w-[300px] lg:w-[340px]')
       }
     >
       {panelCollapsed ? (
