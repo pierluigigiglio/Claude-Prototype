@@ -12,6 +12,7 @@ import MarketIntelligence from './components/MarketIntelligence.jsx'
 import ApproachScreen from './components/ApproachScreen.jsx'
 import IntakeLevers from './components/IntakeLevers.jsx'
 import IntakeGamePlan from './components/IntakeGamePlan.jsx'
+import IntakeEssentials from './components/IntakeEssentials.jsx'
 import { IntakeProvider } from './components/intake/IntakeLayout.jsx'
 
 function App() {
@@ -31,6 +32,7 @@ function App() {
       {screen === 'approach' && <ApproachScreen onNavigate={setScreen} />}
       {screen === 'levers' && <IntakeLevers onNavigate={setScreen} />}
       {screen === 'game-plan' && <IntakeGamePlan onNavigate={setScreen} />}
+      {screen === 'essentials' && <IntakeEssentials onNavigate={setScreen} />}
       {screen === 'home' && <Home onNavigate={setScreen} />}
     </IntakeProvider>
   )

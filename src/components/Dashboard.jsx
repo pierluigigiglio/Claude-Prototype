@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import AppShell from './AppShell.jsx'
 import ChatBar from './ChatBar.jsx'
 
@@ -170,7 +171,21 @@ function DealCard({ title, value, savings, big, highlight, className = '' }) {
     </div>
   )
 }
+/* flat list (in mosaic order) used by the mobile/tablet single-column reflow */
+const dealsList = [
+  { title: 'Packaging Line Modernization', value: '$8.5M', savings: '$1.25M' },
+  { title: 'Specialty Chemicals Supply', value: '$6.8M', savings: '$890K' },
+  { title: 'Heavy Duty Generators', value: '$5.2M', savings: '$840K', highlight: 'yellow' },
+  { title: 'CNC Machine Service', value: '$4.2M', savings: '$620K' },
+  { title: 'HVAC Systems', value: '$4.2M', savings: '$450K' },
+  { title: 'Forklift Fleet Renewal', value: '$4.2M', savings: '$380K', highlight: 'purple' },
+  { title: 'Logistics Fleet', value: '$4.2M', savings: '$620K' },
+  { title: 'Industrial Pumps', value: '$4.2M', savings: '$450K' },
+  { title: 'IT Hardware Refresh', value: '$4.2M', savings: '$380K' },
+]
 function PipelineByValue() {
+  const [showAll, setShowAll] = useState(false)
+  const visible = showAll ? dealsList : dealsList.slice(0, 4)
   return (
     <Card>
       <div className="flex items-center justify-between">
@@ -181,7 +196,8 @@ function PipelineByValue() {
         <span className="text-xs text-neutral-400">11 Projects</span>
       </div>
 
-      <div className="mt-4 space-y-3">
+      {/* desktop (≥1024px): original mosaic, unchanged */}
+      <div className="mt-4 hidden space-y-3 lg:block">
         {/* top pair */}
         <div className="grid grid-cols-2 gap-3">
           <DealCard title="Packaging Line Modernization" value="$8.5M" savings="$1.25M" big />
@@ -203,6 +219,30 @@ function PipelineByValue() {
           <DealCard title="IT Hardware Refresh" value="$4.2M" savings="$380K" />
         </div>
       </div>
+
+      {/* mobile (<640) single column · tablet (640–1023) two columns */}
+      <div className="mt-4 lg:hidden">
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {visible.map((d) => (
+            <DealCard
+              key={d.title}
+              title={d.title}
+              value={d.value}
+              savings={d.savings}
+              highlight={d.highlight}
+            />
+          ))}
+        </div>
+        {dealsList.length > 4 && (
+          <button
+            type="button"
+            onClick={() => setShowAll((v) => !v)}
+            className="mt-3 w-full rounded-xl border border-neutral-200 bg-white/70 py-3 text-sm font-medium text-neutral-600 transition-colors hover:bg-neutral-50"
+          >
+            {showAll ? 'Show fewer' : `Show all ${dealsList.length} tiles`}
+          </button>
+        )}
+      </div>
     </Card>
   )
 }
@@ -223,11 +263,11 @@ function UpcomingMeetings() {
       <Overline>Upcoming Meetings</Overline>
       <div className="mt-2 divide-y divide-neutral-100">
         {meetings.map((m, i) => (
-          <div key={i} className="flex items-center gap-3 py-3">
-            <span className="text-neutral-400">
+          <div key={i} className="flex items-start gap-3 py-3">
+            <span className="mt-0.5 shrink-0 text-neutral-400">
               <CalendarIcon />
             </span>
-            <div className="flex flex-col">
+            <div className="flex min-w-0 flex-col">
               <span className="text-[13px] font-semibold text-neutral-900">{m.org}</span>
               <span className="text-[12px] text-neutral-500">{m.sub}</span>
             </div>
@@ -242,12 +282,12 @@ function UpcomingMeetings() {
 export default function Dashboard({ onNavigate = () => {} }) {
   return (
     <AppShell active="dashboard" onNavigate={onNavigate} showLogout>
-      <div className="relative mx-auto flex min-h-full max-w-[1440px] flex-col px-8 pt-8 pb-6">
+      <div className="relative mx-auto flex min-h-full max-w-[1440px] flex-col px-4 pt-6 pb-6 md:px-8 md:pt-8">
         <div className="flex flex-1 flex-col">
               {/* header */}
-              <div className="flex items-start justify-between">
+              <div className="flex flex-col gap-3 md:flex-row md:items-start md:justify-between">
                 <div>
-                  <h1 className="text-[28px] font-semibold tracking-[0.25px] text-neutral-900">
+                  <h1 className="text-[22px] font-semibold tracking-[0.25px] text-neutral-900 md:text-[28px]">
                     Good evening, Carmen.
                   </h1>
                   <p className="mt-1 text-sm text-neutral-600">
@@ -257,7 +297,7 @@ export default function Dashboard({ onNavigate = () => {} }) {
                 </div>
                 <button
                   onClick={() => onNavigate('intake')}
-                  className="flex items-center gap-2 rounded-xl bg-neutral-900 px-4 py-2.5 text-sm font-medium text-white transition-colors hover:bg-neutral-800"
+                  className="flex w-full shrink-0 items-center justify-center gap-2 rounded-xl bg-neutral-900 px-4 py-3 text-sm font-medium text-white transition-colors hover:bg-neutral-800 md:w-auto md:py-2.5"
                 >
                   <PlusIcon s={16} />
                   New Project
@@ -265,14 +305,14 @@ export default function Dashboard({ onNavigate = () => {} }) {
               </div>
 
               {/* row 1 */}
-              <div className="mt-6 grid grid-cols-3 gap-4">
+              <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
                 <SavingsDonut />
                 <SavingsByLever />
                 <PipelineStatus />
               </div>
 
               {/* row 2 */}
-              <div className="mt-4 grid grid-cols-[1.7fr_1fr] gap-4">
+              <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-[1.7fr_1fr]">
                 <PipelineByValue />
                 <UpcomingMeetings />
               </div>

@@ -39,6 +39,12 @@ const LogoutIcon = () => (
 const ChevronLeftIcon = () => (
   <svg {...iconProps}><path d="m15 6-6 6 6 6" /></svg>
 )
+const MenuIcon = () => (
+  <svg {...iconProps}><path d="M4 6h16M4 12h16M4 18h16" /></svg>
+)
+const CloseIcon = () => (
+  <svg {...iconProps}><path d="M6 6l12 12M18 6 6 18" /></svg>
+)
 
 const primaryItems = [
   { id: 'home', icon: HomeIcon, label: 'Home' },
@@ -85,83 +91,158 @@ function NavItem({ icon: Icon, label, active, danger, expanded, onClick }) {
   )
 }
 
+/* Primary + utility + account groups, shared by the desktop rail and the
+ * mobile drawer. `expanded` controls whether labels are visible. */
+function NavGroups({ expanded, active, onNavigate, showLogout }) {
+  return (
+    <>
+      {/* primary nav */}
+      <div className="mt-4 flex flex-col gap-1">
+        {primaryItems.map((item) => (
+          <NavItem
+            key={item.id}
+            icon={item.icon}
+            label={item.label}
+            expanded={expanded}
+            active={active === item.id}
+            onClick={() => onNavigate(item.id)}
+          />
+        ))}
+      </div>
+
+      <div className="flex-1" />
+
+      {/* utility + account */}
+      <div className="flex flex-col gap-1">
+        {utilityItems.map((item) => (
+          <NavItem key={item.label} icon={item.icon} label={item.label} expanded={expanded} />
+        ))}
+
+        <div className="my-2 h-px bg-neutral-100" />
+
+        <NavItem icon={UserIcon} label="Account" expanded={expanded} />
+        {showLogout && (
+          <NavItem
+            icon={LogoutIcon}
+            label="Sign out"
+            danger
+            expanded={expanded}
+            onClick={() => onNavigate('login')}
+          />
+        )}
+      </div>
+    </>
+  )
+}
+
 export default function Sidebar({ active = 'home', onNavigate = () => {}, showLogout = false }) {
-  const [expanded, setExpanded] = useState(false)
+  const [expanded, setExpanded] = useState(false) // desktop hover-expand
+  const [mobileOpen, setMobileOpen] = useState(false) // mobile drawer
+
+  const closeMobile = () => setMobileOpen(false)
+  const navAndClose = (id) => {
+    onNavigate(id)
+    closeMobile()
+  }
 
   return (
-    <div className="relative z-30 w-14 shrink-0">
-      <nav
-        onMouseEnter={() => setExpanded(true)}
-        onMouseLeave={() => setExpanded(false)}
-        className={
-          'absolute left-0 top-0 flex h-full flex-col overflow-hidden bg-white px-2 py-4 transition-[width] duration-200 ' +
-          (expanded ? 'w-60 shadow-[6px_0_28px_-12px_rgba(17,22,42,0.22)]' : 'w-14')
-        }
-      >
-        {/* brand */}
-        <div
+    <>
+      {/* ── MOBILE top bar (<768px): hamburger + brand ── */}
+      <div className="flex h-14 shrink-0 items-center justify-between border-b border-neutral-100 bg-white px-3 md:hidden">
+        <button
+          type="button"
+          onClick={() => setMobileOpen(true)}
+          aria-label="Open menu"
+          className="flex h-11 w-11 items-center justify-center rounded-lg text-neutral-600 transition-colors hover:bg-neutral-100"
+        >
+          <MenuIcon />
+        </button>
+        <div className="flex items-center gap-2">
+          <Logo size={30} />
+          <span className="text-[17px] font-semibold text-neutral-900">Max</span>
+        </div>
+        {/* spacer to keep brand centered opposite the hamburger */}
+        <div className="w-11" />
+      </div>
+
+      {/* ── DESKTOP / TABLET rail (≥768px): unchanged hover-expand behavior ── */}
+      <div className="relative z-30 hidden w-14 shrink-0 md:block">
+        <nav
+          onMouseEnter={() => setExpanded(true)}
+          onMouseLeave={() => setExpanded(false)}
           className={
-            'flex h-14 shrink-0 items-center ' + (expanded ? 'justify-between px-2' : 'justify-center')
+            'absolute left-0 top-0 flex h-full flex-col overflow-hidden bg-white px-2 py-4 transition-[width] duration-200 ' +
+            (expanded ? 'w-60 shadow-[6px_0_28px_-12px_rgba(17,22,42,0.22)]' : 'w-14')
           }
         >
-          <div className={'flex items-center ' + (expanded ? 'gap-3' : '')}>
-            <Logo size={40} />
-            <span
-              className={
-                'overflow-hidden whitespace-nowrap text-[18px] font-semibold leading-7 tracking-[0.03px] text-neutral-900 transition-[width,opacity] duration-200 ' +
-                (expanded ? 'w-auto opacity-100' : 'w-0 opacity-0')
-              }
-            >
-              Max
-            </span>
+          {/* brand */}
+          <div
+            className={
+              'flex h-14 shrink-0 items-center ' +
+              (expanded ? 'justify-between px-2' : 'justify-center')
+            }
+          >
+            <div className={'flex items-center ' + (expanded ? 'gap-3' : '')}>
+              <Logo size={40} />
+              <span
+                className={
+                  'overflow-hidden whitespace-nowrap text-[18px] font-semibold leading-7 tracking-[0.03px] text-neutral-900 transition-[width,opacity] duration-200 ' +
+                  (expanded ? 'w-auto opacity-100' : 'w-0 opacity-0')
+                }
+              >
+                Max
+              </span>
+            </div>
+            {expanded && (
+              <button
+                onClick={() => setExpanded(false)}
+                className="flex items-center justify-center rounded-lg bg-neutral-50 p-2 text-neutral-500 transition-colors hover:text-neutral-700"
+                aria-label="Collapse menu"
+              >
+                <ChevronLeftIcon />
+              </button>
+            )}
           </div>
-          {expanded && (
-            <button
-              onClick={() => setExpanded(false)}
-              className="flex items-center justify-center rounded-lg bg-neutral-50 p-2 text-neutral-500 transition-colors hover:text-neutral-700"
-              aria-label="Collapse menu"
-            >
-              <ChevronLeftIcon />
-            </button>
-          )}
-        </div>
 
-        {/* primary nav */}
-        <div className="mt-4 flex flex-col gap-1">
-          {primaryItems.map((item) => (
-            <NavItem
-              key={item.id}
-              icon={item.icon}
-              label={item.label}
-              expanded={expanded}
-              active={active === item.id}
-              onClick={() => onNavigate(item.id)}
+          <NavGroups
+            expanded={expanded}
+            active={active}
+            onNavigate={onNavigate}
+            showLogout={showLogout}
+          />
+        </nav>
+      </div>
+
+      {/* ── MOBILE drawer (<768px): full rail slides in over content ── */}
+      {mobileOpen && (
+        <div className="fixed inset-0 z-50 md:hidden">
+          <div className="absolute inset-0 bg-neutral-900/40" onClick={closeMobile} />
+          <nav className="absolute left-0 top-0 flex h-full w-64 max-w-[80%] flex-col overflow-y-auto bg-white px-3 py-4 shadow-xl">
+            {/* brand + close */}
+            <div className="flex h-14 shrink-0 items-center justify-between px-1">
+              <div className="flex items-center gap-2">
+                <Logo size={36} />
+                <span className="text-[18px] font-semibold text-neutral-900">Max</span>
+              </div>
+              <button
+                type="button"
+                onClick={closeMobile}
+                aria-label="Close menu"
+                className="flex h-11 w-11 items-center justify-center rounded-lg text-neutral-500 transition-colors hover:bg-neutral-100"
+              >
+                <CloseIcon />
+              </button>
+            </div>
+
+            <NavGroups
+              expanded
+              active={active}
+              onNavigate={navAndClose}
+              showLogout={showLogout}
             />
-          ))}
+          </nav>
         </div>
-
-        <div className="flex-1" />
-
-        {/* utility + account */}
-        <div className="flex flex-col gap-1">
-          {utilityItems.map((item) => (
-            <NavItem key={item.label} icon={item.icon} label={item.label} expanded={expanded} />
-          ))}
-
-          <div className="my-2 h-px bg-neutral-100" />
-
-          <NavItem icon={UserIcon} label="Account" expanded={expanded} />
-          {showLogout && (
-            <NavItem
-              icon={LogoutIcon}
-              label="Sign out"
-              danger
-              expanded={expanded}
-              onClick={() => onNavigate('login')}
-            />
-          )}
-        </div>
-      </nav>
-    </div>
+      )}
+    </>
   )
 }

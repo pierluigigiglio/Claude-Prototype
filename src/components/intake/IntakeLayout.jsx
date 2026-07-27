@@ -99,7 +99,7 @@ export function IntakeProvider({ route = 'intake', onNavigate = () => {}, childr
  * NAV RAIL: `active="projects"` is set here (once), so Projects stays the
  * highlighted rail item across every intake route.
  */
-export default function IntakeLayout({ onNavigate = () => {}, chatPlaceholder, children }) {
+export default function IntakeLayout({ onNavigate = () => {}, chatPlaceholder, onChatSubmit, children }) {
   return (
     <AppShell active="projects" onNavigate={onNavigate} showLogout>
       <div className="relative flex min-h-full gap-5 px-6 pt-8 pb-5">
@@ -108,7 +108,7 @@ export default function IntakeLayout({ onNavigate = () => {}, chatPlaceholder, c
         {/* main content + chat dock (right two-thirds) */}
         <div className="flex min-w-0 flex-1 flex-col">
           <div className="flex flex-1 flex-col">{children}</div>
-          <ChatBar placeholder={chatPlaceholder} />
+          <ChatBar placeholder={chatPlaceholder} onSubmit={onChatSubmit} />
         </div>
       </div>
     </AppShell>

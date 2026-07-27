@@ -13,11 +13,11 @@ import Sidebar from './Sidebar.jsx'
 export default function AppShell({ active, onNavigate = () => {}, showLogout = false, children }) {
   return (
     <div className="flex min-h-screen bg-neutral-100 p-2">
-      <div className="flex w-full overflow-hidden rounded-3xl bg-white shadow-sm">
+      <div className="flex w-full flex-col overflow-hidden rounded-3xl bg-white shadow-sm md:flex-row">
         <Sidebar active={active} onNavigate={onNavigate} showLogout={showLogout} />
 
         {/* background-photo card — inset with a white band, own rounded corners */}
-        <div className="flex-1 p-2">
+        <div className="min-w-0 flex-1 p-2">
           <div className="relative h-full overflow-y-auto rounded-3xl">
             <div className="relative min-h-full">
               <img
