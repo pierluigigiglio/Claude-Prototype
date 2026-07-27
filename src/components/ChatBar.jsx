@@ -23,8 +23,14 @@ const SendIcon = () => (
  * 16px-radius white bar, plus button, input, mic, dark send button.
  * Ships with a top-margin gap so it never sits flush against content above.
  */
-export default function ChatBar({ placeholder = 'Ask Anything or Search', className = '' }) {
+export default function ChatBar({ placeholder = 'Ask Anything or Search', className = '', onSubmit }) {
   const [value, setValue] = useState('')
+
+  const submit = () => {
+    if (!onSubmit) return
+    onSubmit(value)
+    setValue('')
+  }
 
   return (
     <div
@@ -39,13 +45,22 @@ export default function ChatBar({ placeholder = 'Ask Anything or Search', classN
       <input
         value={value}
         onChange={(e) => setValue(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') {
+            e.preventDefault()
+            submit()
+          }
+        }}
         placeholder={placeholder}
         className="flex-1 bg-transparent text-sm text-neutral-900 outline-none placeholder:text-neutral-400"
       />
       <button className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg text-neutral-400 transition-colors hover:bg-neutral-100 hover:text-neutral-600">
         <MicIcon />
       </button>
-      <button className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-900 text-white transition-colors hover:bg-neutral-800">
+      <button
+        onClick={submit}
+        className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-neutral-900 text-white transition-colors hover:bg-neutral-800"
+      >
         <SendIcon />
       </button>
     </div>

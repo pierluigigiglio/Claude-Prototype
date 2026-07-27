@@ -70,6 +70,25 @@
   animation: intake-reveal 200ms ease-out both;
 }
 
+@keyframes intake-shake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20%,
+  60% {
+    transform: translateX(-4px);
+  }
+  40%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+@utility animate-shake {
+  animation: intake-shake 380ms ease-in-out;
+}
+
 html,
 body,
 #root {
