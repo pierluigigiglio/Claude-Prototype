@@ -33,11 +33,11 @@ export default function IntakeFooter({
   primaryIcon = null,
 }) {
   return (
-    <div className="mt-8 flex items-center justify-between border-t border-neutral-100 pt-6">
+    <div className="mt-8 flex flex-col-reverse gap-3 border-t border-neutral-100 pt-6 md:flex-row md:items-center md:justify-between md:gap-0">
       <button
         type="button"
         onClick={backAction}
-        className="inline-flex items-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-2.5 text-[14px] font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-50"
+        className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-neutral-200 bg-white px-4 py-3 text-[14px] font-medium text-neutral-700 transition-colors hover:border-neutral-300 hover:bg-neutral-50 md:w-auto md:py-2.5"
       >
         {backIcon}
         {backLabel}
@@ -47,7 +47,7 @@ export default function IntakeFooter({
         onClick={primaryAction}
         disabled={primaryDisabled}
         className={
-          'inline-flex items-center gap-2 rounded-xl px-5 py-2.5 text-[14px] font-medium text-white transition-colors ' +
+          'inline-flex w-full items-center justify-center gap-2 rounded-xl px-5 py-3 text-[14px] font-medium text-white transition-colors md:w-auto md:py-2.5 ' +
           (primaryDisabled
             ? 'cursor-not-allowed bg-neutral-900/40'
             : 'bg-neutral-900 hover:bg-neutral-800')

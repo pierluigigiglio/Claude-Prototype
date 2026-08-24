@@ -167,7 +167,7 @@ export default function SupplierSearch({ onNavigate = () => {} }) {
       </p>
 
       {/* card */}
-      <div className="relative z-30 mt-6 rounded-3xl bg-white/95 p-6 shadow-md backdrop-blur-sm">
+      <div className="relative z-30 mt-6 rounded-3xl bg-white/95 p-4 shadow-md backdrop-blur-sm md:p-6">
             <input
               ref={inputRef}
               value={value}
@@ -185,8 +185,8 @@ export default function SupplierSearch({ onNavigate = () => {} }) {
                   </span>
                 </div>
 
-                {/* entity cards */}
-                <div className="mt-4 grid grid-cols-3 items-stretch gap-4">
+                {/* entity cards — 3 (desktop) → 2 (tablet) → 1 (mobile) */}
+                <div className="mt-4 grid grid-cols-1 items-stretch gap-4 md:grid-cols-2 lg:grid-cols-3">
                   {ENTITIES.map((entity) => (
                     <EntityCard
                       key={entity.id}
